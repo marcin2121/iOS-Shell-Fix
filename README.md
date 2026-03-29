@@ -1,46 +1,88 @@
-# 🏗️ The Mobile-Shell Boilerplate (iOS PWA Fix)
+# 🚀 The 1-Minute iOS Safari Toolbar Fix
 
-A modern, professional architecture for **Next.js 15+** applications that ensures a rock-solid UI on mobile devices, specifically targeting **iOS Safari** and **Progressive Web Apps (PWA)**.
+A professional, drop-in solution for **Next.js 15+** and **Tailwind CSS 4+** projects to solve "jumping" layouts, detached bottom menus, and broken popups on iOS browsers (Safari, Chrome, Firefox).
 
-## 🚀 The Problem
-Standard mobile web development often suffers from two major issues:
-1. **Dynamic Toolbars**: Safari's address and navigation bars resize the viewport as you scroll, causing jumpy layouts.
-2. **Keyboard Push**: On iOS, the virtual keyboard often "pushes" the entire page up, hiding headers and causing unwanted body scrolling.
-3. **The `100vh` Lie**: In mobile browsers, `100vh` doesn't account for system bars, causing elements at the bottom to be cut off.
+## ⚡ Quick Start: The 1-Minute Copy-Paste
 
-## 💡 The Solution: Dynamic Viewport Shell
-This boilerplate implements an **In-App Shell** architecture using modern CSS units and flexbox logic:
+### 1. Update `layout.tsx` (Metadata & Shell)
+Add `viewportFit: 'cover'` to your viewport config and wrap your app in the **Flexbox Shell**.
 
-- **`h-dvh` (Dynamic Viewport Height)**: The entire app is locked to the real, visible viewport. When the keyboard pops up, the `dvh` unit updates, and the internal scroll box shrinks automatically.
-- **Fixed Shell + Internal Scroll**: The `Navbar` and `Footer` stay outside the scroll area, while the `main` content area handles scrolling independently.
-- **Safe Area Management**: Uses `viewport-fit: cover` and `env(safe-area-inset-top/bottom)` to handle "notches" and home indicators on iPhones.
-- **Scroll Lock**: Body scrolling is entirely blocked (`overflow: hidden`), preventing the "ruby-banding" effect.
+```tsx
+// app/layout.tsx
+import { Viewport } from "next";
 
-## 🛠️ Key Files
-- [`app/layout.tsx`](./app/layout.tsx): The main structural shell using `h-dvh`.
-- [`app/globals.css`](./app/globals.css): Core CSS fixes for `overscroll-behavior`, `touch-scrolling`, and `safe-areas`.
-- [`app/page.tsx`](./app/page.tsx): An interactive demo with a form to test keyboard behavior.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: 'cover', // Required to handle iPhone notches and toolbars
+};
 
-## ⚙️ Installation
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      {/* 
+        h-dvh: Dynamic Viewport Height (responsive to keyboard)
+        overflow-hidden: Prevents the entire page from scrolling/bouncing
+      */}
+      <body className="h-dvh overflow-hidden flex flex-col bg-white">
+        
+        {/* FIXED HEADER */}
+        <header className="flex-none p-4 border-b">Header (Static)</header>
 
-```bash
-# 1. Clone the repo
-git clone https://github.com/[YOUR-USERNAME]/mobile-shell-pwa.git
+        {/* SCROLLABLE CONTENT (The Magic Box) */}
+        <div className="flex-1 overflow-y-auto overscroll-contain [WebkitOverflowScrolling:touch]">
+          <main className="min-h-full">
+            {children}
+          </main>
+          <footer className="p-8 border-t bg-zinc-50">Footer (Inside Scroll)</footer>
+        </div>
 
-# 2. Install dependencies
-npm install
-
-# 3. Run development server
-npm run dev
+      </body>
+    </html>
+  );
+}
 ```
 
-## 📐 Requirements
-- **TypeScript 5+**
+### 2. Update `globals.css` (CSS Reset)
+Lock the body height and disable the "rubber-banding" effect.
+
+```css
+/* globals.css */
+@import "tailwindcss";
+
+html, body {
+  max-width: 100dvw;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+body {
+  /* h-dvh adapts to the virtual keyboard and Safari toolbars! */
+  height: 100dvh; 
+  overflow: hidden;
+  position: relative;
+  overscroll-behavior: none; /* Disables page bounce */
+}
+```
+
+---
+
+## 🧐 What Problem Does This Solve?
+
+On **iOS Safari**, the browser toolbars are dynamic. When you use `100vh`, the UI often gets "pushed" or buttons at the bottom become unclickable/hidden under the toolbar.
+
+**This solution provides:**
+1. **No Layout Jumps**: When the keyboard opens, the `dvh` unit recalculates, and only the internal content area shrinks. Headers stay at the top, and bottom-docked elements stay visible.
+2. **Safe Area Support**: Uses `viewportFit: 'cover'` to ensure your app background covers the area behind the notch.
+3. **Native Feel**: Disables the annoying "page bounce" (rubber-banding) using `overscroll-behavior: none`.
+4. **Universal Compatibility**: Works on Safari, Chrome, and Firefox for iOS (all use WebKit).
+
+---
+
+## 🛠️ Requirements
 - **Next.js 15+**
-- **Tailwind CSS 4+** (Uses modern `@theme` logic)
+- **Tailwind CSS 4+**
+- **TypeScript 5+**
 
 ## 📄 License
 MIT
-
----
-*Created by Antigravity AI for developer community.*
