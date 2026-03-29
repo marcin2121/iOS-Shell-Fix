@@ -1,4 +1,12 @@
-# 🚀 The 1-Minute iOS Safari Toolbar Fix
+# 🏗️ Mobile-Shell: Universal iOS Safari & Mobile Web UI Fix
+
+**Stabilize your mobile web layouts in 60 seconds.** Solve jumping bottom menus, broken popups, and the "100vh lie" on iOS Safari, Chrome, and Firefox using modern CSS Dynamic Viewport units (`dvh`) and a robust shell architecture.
+
+`#iOS` `#Safari` `#NextJS` `#TailwindCSS` `#WebDev` `#PWA` `#MobileUX` `#Frontend`
+
+---
+
+# 🚀 The 1-Minute Quick Fix
 
 A professional, drop-in solution for **Next.js 15+** and **Tailwind CSS 4+** projects to solve "jumping" layouts, detached bottom menus, and broken popups on iOS browsers (Safari, Chrome, Firefox).
 
