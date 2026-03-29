@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+}
+
+html, body {
+  /* Locks the main view */
+  max-width: 100dvw;
+  overflow-x: hidden;
+  width: 100%;
+  overscroll-behavior: none; 
+}
+
+body {
+  /* Correct background handling for multi-layer shells */
+  background-color: transparent; 
+}
+
+/* THE MAGIC: Mobile PWA / iOS Safe Areas Configuration */
+@media (max-width: 768px) {
+  .ios-shell {
+    overflow: hidden;
+    /* dvh (Dynamic Viewport Height) updates when the keyboard appears! */
+    height: 100dvh; 
+    width: 100vw;
+    position: fixed;
+    /* Handles notches and home indicator on modern iPhones */
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+@layer base {
+  html, body {
+    /* UX: Prevents accidental taps highlighting and long-press callouts */
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* Exempt inputs so users can actually type */
+  input, textarea, [contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
+
+/* Smooth internal scrolling for the content area */
+.scroll-container {
+  -webkit-overflow-scrolling: touch;
+  scroll-smooth: true;
+}
